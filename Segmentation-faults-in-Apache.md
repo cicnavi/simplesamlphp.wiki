@@ -1,5 +1,3 @@
-## Segmentation faults in apache
-
 If you are running SimpleSAMLphp 1.14.0 or older, and versions of PHP older than 5.6, you might see errors like this in your `error_log`:
 
 ```
