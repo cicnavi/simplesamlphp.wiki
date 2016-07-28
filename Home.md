@@ -4,6 +4,6 @@ Here you will find information about SimpleSAMLphp, small tutorials and recipes 
 
 Known issues:
 
-* `NO_STATE` error.
+* [`NO_STATE` or _State Information Lost_ errors](NO_STATE error).
 * [Segmentation faults in Apache](Segmentation faults in Apache).
 * Incorrect links when using NGINX.
