@@ -14,6 +14,25 @@ SimplesamlPHP has several ways to get a hold of translations, try to find a way 
 
 Simplify all usage of `t()` so that the first argument, the `$tag`, is either a simple string, without any concatenation or other fanciness, a variable containing just s string, or a function that returns a simple string. Only one other argument is allowed: the `$replacements` array. If the specific translation is in a template, you're done.
 
+#### `$tag` is a variable
+
+Translation-extractors cannot know what is inside a variable since they only parse but do not run the code. The following is bad:
+
+```
+$something->t($myValue);
+```
+
+Therefore, before translating the contents of the variable, wrap the contents of the variable with a noop-function when the variable is declared:
+
+```
+# declare the variable
+$myValue = N__('some string');
+
+# use it
+$something->t($myValue);
+```
+`N__()` is a noop-function that just returns all its arguments.
+
 #### `$tag` is concatenated
 
 If you have a a tag that looks like this: 
@@ -27,14 +46,16 @@ Then make a mapping from error-code to string to translate somewhere else, and l
 ```
 # Somewhere
 $errorCodeStrings = array(
-   '404' => __noop('{errors:descr_404}'),
-   '500' => __noop('{errors:descr_500}')
+   '404' => N__('{errors:descr_404}'),
+   '500' => N__('{errors:descr_500}')
 );
 
 # Later in some place that has access to $errorCodeStrings
 $something->t($errorCodeStrings[$this->data['errorcode']]);
 ```
 The string is now findable by the parsers that looks for strings to translate.
+
+
 
 ## Migration to twig
 
