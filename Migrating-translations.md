@@ -1,6 +1,6 @@
 # Migrating translations
 
-First read http://ottopress.com/2012/internationalization-youre-probably-doing-it-wrong/
+First read http://ottopress.com/2012/internationalization-youre-probably-doing-it-wrong/. While its examples are from wordpress, the lessons it tries to teach are universal.
 
 ## Pre-migration, or how to make the actual migration much less painful
 
@@ -12,7 +12,7 @@ SimplesamlPHP has several ways to get a hold of translations, try to find a way 
 
 ### Simplify usage of `t()`
 
-Simplify all usage of `t()` so that the first argument, the `$tag`, is either a simple string, without any concatenation or other fanciness, a variable containing just s string, or a function that returns a simple string. Only one other argument is allowed: the `$replacements` array. If the specific translation is in a template, you're done.
+Simplify all usage of `t()` so that the first argument, the `$tag`, is either a simple string, without any concatenation or other fanciness, a variable containing just a string, or a function that returns a simple string. Only one other argument is allowed: the `$replacements` array. If the specific translation is in a template, you're done.
 
 #### `$tag` is a variable
 
