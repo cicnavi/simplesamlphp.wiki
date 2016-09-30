@@ -1,5 +1,3 @@
-# Migrating translations
-
 First read http://ottopress.com/2012/internationalization-youre-probably-doing-it-wrong/. While its examples are from wordpress, the lessons it tries to teach are universal.
 
 ## Pre-migration, or how to make the actual migration much less painful
