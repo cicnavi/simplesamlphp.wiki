@@ -25,8 +25,9 @@ Be generous with comments, sprinkle them everywhere like so:
 
 ```
 # TODO 2.0: rename 'key2' to 'key' and update template
-# TODO 2.0: remove 'key'
+# TODO 2.0: remove 'otherkey'
 ```
+
 # Migrating, after 1.15 is out
 
 TBD
