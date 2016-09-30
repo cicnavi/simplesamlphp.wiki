@@ -11,7 +11,15 @@ Assignments to the following keys in `$this->data`: `'header'`, `'head'`, `'jque
 
 ## 3. Maintain backwards compatibility
 
-In order for for instance themes that change template-files to still work, the original contents of `$this->data` cannot be changed, only added to. So if you need to change the contents of a value in `$this->data`, leave the original data in place, and add a new key with the new version that you actually use in the template. This also goes when you move a function or class declared in the template to the calling page: put the result in `$this->data` using a new key.
+In order for for instance themes that change template-files to still work, the original contents of `$this->data` cannot be changed, only added to. So you need to change the contents of a value in `$this->data`. Do this: 
+
+1) leave the original data in place, unchanged
+2) add a new key with the new version
+3) use they new key in the template, removing the usage of the old key
+
+This also goes when you move a function or class declared in the template to the calling page: put the result in `$this->data` using a new key.
+
+This way, a 3rd party copy of a template will see and use the old values, and your template and newly built things will use the new values.
 
 Be generous with comments, sprinkle them everywhere like so:
 
