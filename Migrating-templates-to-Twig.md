@@ -1,4 +1,4 @@
-Pre-migrate, as soon as possible
+# Pre-migrate, as soon as possible
 
 ## 1. Move use of non-twig functions out of the template and into the page
 
@@ -19,3 +19,6 @@ Be generous with comments, sprinkle them everywhere like so:
 # TODO 2.0: rename 'key2' to 'key' and update template
 # TODO 2.0: remove 'key'
 ```
+# Migrating, after 1.15 is out
+
+TBD
