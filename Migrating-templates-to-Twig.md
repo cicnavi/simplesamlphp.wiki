@@ -13,9 +13,9 @@ Assignments to the following keys in `$this->data`: `'header'`, `'head'`, `'jque
 
 In order for for instance themes that change template-files to still work, the original contents of `$this->data` cannot be changed, only added to. So you need to change the contents of a value in `$this->data`. Do this: 
 
-1) leave the original data in place, unchanged
-2) add a new key with the new version
-3) use they new key in the template, removing the usage of the old key
+1. leave the original data in place, unchanged
+2. add a new key with the new version
+3. use they new key in the template, removing the usage of the old key
 
 This also goes when you move a function or class declared in the template to the calling page: put the result in `$this->data` using a new key.
 
