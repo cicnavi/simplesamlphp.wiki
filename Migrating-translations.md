@@ -26,12 +26,12 @@ Therefore, before translating the contents of the variable, wrap the contents of
 
 ```
 # declare the variable
-$myValue = N__('some string');
+$myValue = $something->noop('some string');
 
 # use it
 $something->t($myValue);
 ```
-`N__()` is a noop-function that just returns all its arguments.
+`noop()` is a statically declared method on the Template-class that just returns its argument. You can also call it like so: `SimpleSAML_XHTML_Template::noop()`.
 
 #### `$tag` is concatenated
 
@@ -46,8 +46,8 @@ Then make a mapping from error-code to string to translate somewhere else, and l
 ```
 # Somewhere
 $errorCodeStrings = array(
-   '404' => N__('{errors:descr_404}'),
-   '500' => N__('{errors:descr_500}')
+   '404' => noop('{errors:descr_404}'),
+   '500' => noop('{errors:descr_500}')
 );
 
 # Later in some place that has access to $errorCodeStrings
