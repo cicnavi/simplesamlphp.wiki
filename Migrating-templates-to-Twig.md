@@ -7,4 +7,4 @@ http://twig.sensiolabs.org/doc/functions/ for a list) can be called in the templ
 
 ## 2. Things to ignore
 
-Assignments to the following keys in $this->data: 'header', 'head', 'jquery', 'autofocus'.
+Assignments to the following keys in `$this->data`: `'header'`, `'head'`, `'jquery'`, `'autofocus'`.
