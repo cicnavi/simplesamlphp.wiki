@@ -25,3 +25,7 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 * Add a configuration option that allows skipping the `<samlp:Scoping>` element in SAML authentication responses. See issue [#498](https://github.com/simplesamlphp/simplesamlphp/issues/498).
 
 * Make it possible for _admin_ authentication sources to run the authentication processing filters defined in `authsources.php`. That way, not only we can use other authentication sources to provide admin login, but also apply filters during the process, like authorization rules. See [this discussion](https://groups.google.com/forum/#!topic/simplesamlphp/9GCBaD2ULjI).
+
+* Write a tool that extracts strings from twig templates and PHP scripts, and dumps them to a `.po` file. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
+
+* Add a tool to upload/download strings/translations to/from Transifex. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
