@@ -28,6 +28,12 @@ Be generous with comments, sprinkle them everywhere like so:
 # TODO 2.0: remove 'otherkey'
 ```
 
-# Migrating, after 1.15 is out
+# Migrating
 
-TBD
+Push all twigified stuff to the branch `twigified`, not `master`. Keep the commits atomic and small, as some will be cherry-picked to go on `master` for 1.15. (This goes especially for parent templates and included templates.)
+
+## After 1.15 is out
+
+The `twigified` branch is merged with master.
+
+More TBD
