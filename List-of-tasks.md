@@ -2,8 +2,20 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 
 # Easy
 
-* Switch all PHP files to use spaces instead of tabs (PSR-2 compliance, issue [#458](https://github.com/simplesamlphp/simplesamlphp/issues/458)).
+* Switch all PHP files to use spaces instead of tabs ([PSR-2](http://www.php-fig.org/psr/psr-2/) compliance, issue [#458](https://github.com/simplesamlphp/simplesamlphp/issues/458)).
+* Switch all PHP classes to use namespaces.
+* Reformat all PHP files to be [PSR-2](http://www.php-fig.org/psr/psr-2/) compliant (apart from whitespace), paying special attention to our [contribution guidelines](https://github.com/simplesamlphp/simplesamlphp/blob/master/CONTRIBUTE.md#contributing-code).
+
+* Get rid of all concatenated translation strings.
+* Scrutinize existing modules for problems in their web pages / templates or translation strings, and report the issues found.
 
 # Intermediate
 
+* Remove logic from templates. Only very basic logic should be done in templates, like `if` clauses or loops. See issues [#454](https://github.com/simplesamlphp/simplesamlphp/issues/454) and [#485](https://github.com/simplesamlphp/simplesamlphp/issues/485) for more information about this.
+* Migrate existing templates to twig to help discover what's missing from the base templates. Add issues accordingly.
+* Document how to migrate templates to twig in the wiki, including a list of solutions for common problems.
+* Clean up the translations in the _consentAdmin_ module. See issue [#465](https://github.com/simplesamlphp/simplesamlphp/issues/465)
+
 # Advanced
+
+* Create a language installer so that people can add translations of SimpleSAMLphp by installing a module. A [language installer](https://github.com/simplesamlphp/composer-language-installer) is already work in progress but needs to be finished. SimpleSAMLphp needs to be able to look for translations in modules, and incorporate them dynamically into the list of available translations.
