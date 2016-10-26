@@ -11,6 +11,7 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 
 # Intermediate
 
+* Add support for the _REFEDS Research & Scholarship_ and _eduGAIN Code of Conduct_ entity categories to the _[entitycategories](https://github.com/simplesamlphp/simplesamlphp-module-entitycategories/)_ module.
 * Remove logic from templates. Only very basic logic should be done in templates, like `if` clauses or loops. See issues [#454](https://github.com/simplesamlphp/simplesamlphp/issues/454) and [#485](https://github.com/simplesamlphp/simplesamlphp/issues/485) for more information about this.
 * Migrate existing templates to twig to help discover what's missing from the base templates. Add issues accordingly.
 * Document how to migrate templates to twig in the wiki, including a list of solutions for common problems.
