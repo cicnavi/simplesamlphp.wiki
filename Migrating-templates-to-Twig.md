@@ -9,7 +9,11 @@ http://twig.sensiolabs.org/doc/functions/ for a list) can be called in the templ
 
 Assignments to the following keys in `$this->data`: `'header'`, `'head'`, `'jquery'`, `'autofocus'`.
 
-## 3. Maintain backwards compatibility
+## 3. Things to duplicate
+
+* Copy `$this->data['header']` to `$this->data['pagetitle']`. The name "header" is ambiguous and will not be used for the `<title>`-tag and auto-filled `<h1>` in twig.
+
+## 4. Maintain backwards compatibility
 
 In order for for instance themes that change template-files to still work, the original contents of `$this->data` cannot be changed, only added to. So you need to change the contents of a value in `$this->data`. Do this: 
 
