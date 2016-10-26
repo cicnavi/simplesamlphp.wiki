@@ -8,6 +8,7 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 
 * Get rid of all concatenated translation strings.
 * Scrutinize existing modules for problems in their web pages / templates or translation strings, and report the issues found.
+* Find all translations of variables. If the content of the variable is always a string, make sure to surround it with braces, making it explicit what dictionary to use to look for the tag.
 
 # Intermediate
 
