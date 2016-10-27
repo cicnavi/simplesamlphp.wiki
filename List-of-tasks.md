@@ -17,6 +17,8 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 - [ ] Migrate existing templates to twig to help discover what's missing from the base templates. Add issues accordingly.
 - [ ] Document how to migrate templates to twig in the wiki, including a list of solutions for common problems.
 - [ ] Clean up the translations in the _consentAdmin_ module. See issue [#465](https://github.com/simplesamlphp/simplesamlphp/issues/465)
+- [ ] Add an interface for errors, requiring two methods: `getTitle()` and `getDescription()`. Implementing that interface allows us to have errors that we can inquiry for both title and description, in order to show them.
+- [ ] Add classes implementing the new _error interface_, corresponding to every error found in `dictionaries/errors.definition.json`.
 
 # Advanced
 
