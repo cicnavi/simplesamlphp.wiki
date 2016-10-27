@@ -56,3 +56,13 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 - [ ] Write a tool that extracts strings from twig templates and PHP scripts, and dumps them to a `.po` file. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
 
 - [ ] Add a tool to upload/download strings/translations to/from Transifex. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
+
+- [ ] Get rid of `SimpleSAML\Locale\Translate->getPreferredTranslation()`. See issue [#460](https://github.com/simplesamlphp/simplesamlphp/issues/460).
+
+- [ ] Get rid of `SimpleSAML\Locale\Translate->getAttributeTranslation()`. See issue [#461](https://github.com/simplesamlphp/simplesamlphp/issues/461).
+
+- [ ] Get rid of `SimpleSAML\Locale\Translate->getTag()`. See issue [#462](https://github.com/simplesamlphp/simplesamlphp/issues/462).
+
+- [ ] Get rid of `SimpleSAML\Locale\Translate->includeInlineTranslation()`. See issue [#463](https://github.com/simplesamlphp/simplesamlphp/issues/463).
+
+- [ ] Get rid of `SimpleSAML\Locale\Translate->getIncludeLanguageFile()`. See issue [#464](https://github.com/simplesamlphp/simplesamlphp/issues/464).
