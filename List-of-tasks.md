@@ -11,14 +11,17 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
       <p>For classes inside modules, we used to prepend `sspmod_modulename_` to the class name (including the path to it), so that the class located in `modules/core/lib/Auth/Source/AdminPassword.php` is then named `sspmod_core_Auth_Source_AdminPassword`.</p>
       <p>This is the old naming convention, which is no longer used. New classes are created using namespaces, and old classes are migrated to use namespaces too. An autoloader is in place to allow us load classes regardless of whether they are using namespaces or not. That way, when we migrate a class to use namespaces, we can do it without breaking all existing code using the old class name, and slowly change that code without having huge, monolithic commits.</p>
       <p>Migrating a class to namespaces is, therefore, a two-step process:</p>
-      <ul><li> Add the corresponding namespace at the top of the file:</li>
-      <p><code>namespace SimpleSAML\Foo; // for classes located in lib/SimpleSAML/Foo/</code><br/> or<br/>
+      <ul>
+       <li> Add the corresponding namespace at the top of the file:<br/>
+        <code>namespace SimpleSAML\Foo; // for classes located in lib/SimpleSAML/Foo/</code><br/> or<br/>
 <code>namespace SimpleSAML\Module\modulename\Bar; // for classes located in modules/modulename/lib/Bar/
-</code></p>
-      <li>Changing the name of the class. So, for `SimpleSAML\Foo\Bar`:</li>
-      <p><code>class Bar</code><br/><code>{</code></p>
+</code>
+       </li>
+       <li>Changing the name of the class. So, for `SimpleSAML\Foo\Bar`:<br/>
+        <code>class Bar</code><br/><code>{</code>
+       </li>
       </ul>
-      <p>Some classes, like `SimpleSAML\Logger` or `SimpleSAML\Module` have already been migrated to use namespaces. Use them as a reference. If you want to take the chance to rename a class whose original name does not make much sense or is misleading, you can also do that. In that case, remember to add a mapping to the autoloader function in `lib/_autoload_modules.php`. You will need to add a line to the definition of the `$renamed` array, stating the original name and the new name *following the old naming convention*. So if we want to move the class in `lib/SimpleSAML/Foo/Bar.php` to `lib/SimpleSAML/Bar/Foo.php`, then we need a line like: `   'SimpleSAML_Foo_Bar' => 'SimpleSAML_Bar_Foo',`. This is because the autoloader will first rename the class, then look for it and create the appropriate aliases.
+      <p>Some classes, like `SimpleSAML\Logger` or `SimpleSAML\Module` have already been migrated to use namespaces. Use them as a reference. If you want to take the chance to rename a class whose original name does not make much sense or is misleading, you can also do that. In that case, remember to add a mapping to the autoloader function in `lib/_autoload_modules.php`. You will need to add a line to the definition of the `$renamed` array, stating the original name and the new name *following the old naming convention*. So if we want to move the class in `lib/SimpleSAML/Foo/Bar.php` to `lib/SimpleSAML/Bar/Foo.php`, then we need a line like: `   'SimpleSAML_Foo_Bar' => 'SimpleSAML_Bar_Foo',`. This is because the autoloader will first rename the class, then look for it and create the appropriate aliases.</p>
     </details>
 
 - [ ] Reformat all PHP files to be [PSR-2](http://www.php-fig.org/psr/psr-2/) compliant (apart from whitespace), paying special attention to our [contribution guidelines](https://github.com/simplesamlphp/simplesamlphp/blob/master/CONTRIBUTE.md#contributing-code).
@@ -28,6 +31,13 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 - [ ] Scrutinize existing modules for problems in their web pages / templates or translation strings, and report the issues found. Mostly, the main issue is templates implementing logic, even entire functions, that are later used. Twig templates cannot implement more than very basic logic, so that should be moved to the PHP scripts using the templates.
 
 - [ ] Find all translations of variables. If the content of the variable is always a string, make sure to surround it with braces, making it explicit what dictionary to use to look for the tag. Note that sometimes we use `t()` passing an array with translations as a parameter. That is useful when we need to translate some string whose translations are not included in SimpleSAMLphp (e.g. the name of a SAML entity on its metadata). Those cases cannot be simplified.
+
+- [ ] Find uses of `SimpleSAML_XHTML_Template::t()` passing an array as first parameter, instead of a tag. Remove them by getting the current language and doing the translation manually.
+<details>
+    <summary>More info</summary>
+    This is useful when we want to translate strings whose translations are coming from outside SimpleSAMLphp (i.e. metadata). In those cases, though, it doesn't make much sense to use the translation infrastructure, as the translation is as simple as picking one of the elements of the array corresponding to the current language. The current code is complicated and makes us support legacy behavior that's difficult to change for a better internationalization system.<br/><br/>
+We need to find all occurrences of this, and stop calling `t()` for those translations, performing it directly. For example, if we have an array variable with the translations for the name of a SAML entity, named `$spname`, we can get the current language from the template by calling `$template->getLanguage()` and use that to index the array: `$translated_name = $spname[$template->getLanguage()];`. Then we can just pass the translated string to the template to use it: `$template->data['SPName'] = $translated_name;`.
+</details>
 
 # Intermediate
 
