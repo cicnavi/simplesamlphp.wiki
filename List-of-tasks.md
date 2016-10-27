@@ -23,11 +23,11 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 
 - [ ] Reformat all PHP files to be [PSR-2](http://www.php-fig.org/psr/psr-2/) compliant (apart from whitespace), paying special attention to our [contribution guidelines](https://github.com/simplesamlphp/simplesamlphp/blob/master/CONTRIBUTE.md#contributing-code).
 
-- [ ] Get rid of all concatenated translation strings.
+- [ ] Get rid of all concatenated translation strings, like `$this->t('{something:'.$variable.'}');`. Those are difficult to migrate because we don't know the possible values or we can't parse it easily in an automated way. Try to simplify them to a single string whenever is possible.
 
-- [ ] Scrutinize existing modules for problems in their web pages / templates or translation strings, and report the issues found.
+- [ ] Scrutinize existing modules for problems in their web pages / templates or translation strings, and report the issues found. Mostly, the main issue is templates implementing logic, even entire functions, that are later used. Twig templates cannot implement more than very basic logic, so that should be moved to the PHP scripts using the templates.
 
-- [ ] Find all translations of variables. If the content of the variable is always a string, make sure to surround it with braces, making it explicit what dictionary to use to look for the tag.
+- [ ] Find all translations of variables. If the content of the variable is always a string, make sure to surround it with braces, making it explicit what dictionary to use to look for the tag. Note that sometimes we use `t()` passing an array with translations as a parameter. That is useful when we need to translate some string whose translations are not included in SimpleSAMLphp (e.g. the name of a SAML entity on its metadata). Those cases cannot be simplified.
 
 # Intermediate
 
