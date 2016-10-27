@@ -33,3 +33,7 @@ When you start up, make sure that `template.auto_reload` is true. You need to se
 # Hostname instead of localhost
 
 Either add a hostname to `/etc/hosts`, append the line starting with `127.0.0.1` or you can set up a local top-domain with `dnsmasq`: `apt install dnsmasq` then add a file to `/etc/dnsmasq.d/` containing the line `address=/YOURFAKETOPDOMAIN/127.0.0.1`, then you can skip changing anything in the hosts-file. The latter is nice if you want to run several copies of SimpleSAMLphp in parallell.
+
+# Other tools
+
+php-codesniffer for code style conventions (PSR-2 for instance)
