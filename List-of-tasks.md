@@ -5,6 +5,21 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 - [ ] Switch all PHP files to use spaces instead of tabs ([PSR-2](http://www.php-fig.org/psr/psr-2/) compliance, issue [#458](https://github.com/simplesamlphp/simplesamlphp/issues/458)).
 
 - [ ] Switch all PHP classes to use namespaces.
+<details>
+      <summary>More info</summary>
+      <p>Currently, class names are using the old PSR-0 convention, separating folder and class names with underscores. So for example, for a class defined in `lib/SimpleSAML/Session.php`, the class name is `SimpleSAML_Session`, with `lib/` being the root directory for class names. Similarly, the class `SimpleSAML_Auth_Source` is located in `lib/SimpleSAML/Auth/Source.php`.</p>
+      <p>For classes inside modules, we used to prepend `sspmod_modulename_` to the class name (including the path to it), so that the class located in `modules/core/lib/Auth/Source/AdminPassword.php` is then named `sspmod_core_Auth_Source_AdminPassword`.</p>
+      <p>This is the old naming convention, which is no longer used. New classes are created using namespaces, and old classes are migrated to use namespaces too. An autoloader is in place to allow us load classes regardless of whether they are using namespaces or not. That way, when we migrate a class to use namespaces, we can do it without breaking all existing code using the old class name, and slowly change that code without having huge, monolithic commits.</p>
+      <p>Migrating a class to namespaces is, therefore, a two-step process:</p>
+      <ul><li> Add the corresponding namespace at the top of the file:</li>
+      <p><code>namespace SimpleSAML\Foo; // for classes located in lib/SimpleSAML/Foo/</code><br/> or<br/>
+<code>namespace SimpleSAML\Module\modulename\Bar; // for classes located in modules/modulename/lib/Bar/
+</code></p>
+      <li>Changing the name of the class. So, for `SimpleSAML\Foo\Bar`:</li>
+      <p><code>class Bar</code><br/><code>{</code></p>
+      </ul>
+      <p>Some classes, like `SimpleSAML\Logger` or `SimpleSAML\Module` have already been migrated to use namespaces. Use them as a reference. If you want to take the chance to rename a class whose original name does not make much sense or is misleading, you can also do that. In that case, remember to add a mapping to the autoloader function in `lib/_autoload_modules.php`. You will need to add a line to the definition of the `$renamed` array, stating the original name and the new name *following the old naming convention*. So if we want to move the class in `lib/SimpleSAML/Foo/Bar.php` to `lib/SimpleSAML/Bar/Foo.php`, then we need a line like: `   'SimpleSAML_Foo_Bar' => 'SimpleSAML_Bar_Foo',`. This is because the autoloader will first rename the class, then look for it and create the appropriate aliases.
+    </details>
 
 - [ ] Reformat all PHP files to be [PSR-2](http://www.php-fig.org/psr/psr-2/) compliant (apart from whitespace), paying special attention to our [contribution guidelines](https://github.com/simplesamlphp/simplesamlphp/blob/master/CONTRIBUTE.md#contributing-code).
 
