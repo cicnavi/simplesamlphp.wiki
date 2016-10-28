@@ -4,7 +4,7 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 
 - [ ] Switch all PHP files to use **spaces instead of tabs** ([PSR-2](http://www.php-fig.org/psr/psr-2/) compliance, issue [#458](https://github.com/simplesamlphp/simplesamlphp/issues/458)).
 
-- [ ] Switch all PHP classes to *use namespaces*.
+- [ ] Switch all PHP classes to **use namespaces**.
 <details>
       <summary>More info</summary>
       <p>Currently, class names are using the old PSR-0 convention, separating folder and class names with underscores. So for example, for a class defined in `lib/SimpleSAML/Session.php`, the class name is `SimpleSAML_Session`, with `lib/` being the root directory for class names. Similarly, the class `SimpleSAML_Auth_Source` is located in `lib/SimpleSAML/Auth/Source.php`.</p>
