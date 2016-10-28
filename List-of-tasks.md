@@ -41,6 +41,8 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 We need to find all occurrences of this, and stop calling `t()` for those translations, performing it directly. For example, if we have an array variable with the translations for the name of a SAML entity, named `$spname`, we can get the current language from the template by calling `$template->getLanguage()` and use that to index the array: `$translated_name = $spname[$template->getLanguage()];`. Then we can just pass the translated string to the template to use it: `$template->data['SPName'] = $translated_name;`.
 </details>
 
+***
+
 # Intermediate
 
 - [ ] Add support for the _REFEDS Research & Scholarship_ and _eduGAIN Code of Conduct_ **entity categories** to the _[entitycategories](https://github.com/simplesamlphp/simplesamlphp-module-entitycategories/)_ module.
@@ -59,6 +61,8 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Write an **authproc filter** in the _saml_ module to handle the **_eduPersonTargetedID_** attribute. We should always convert _eduPersonTargetedID_s to `SAML2\XML\saml\NameID` objects. The filter should also look at both the attributes **and** the SAML `Subject` element, with a configuration option to give priority to one or the other if both are present. It should also perform validation of the `NameID` (e.g. make sure the `SPNameQualifier` equals our `entityID`) and allow building it from illegal *eduPersonTargetedID* string values for legacy purposes.
 
+***
+
 # Advanced
 
 - [ ] Create a **language installer** so that people can add translations of SimpleSAMLphp by installing a module. A [language installer](https://github.com/simplesamlphp/composer-language-installer) is already work in progress but needs to be finished. SimpleSAMLphp needs to be able to look for translations in modules, and incorporate them dynamically into the list of available translations.
@@ -76,6 +80,13 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 - [ ] Write a **generic template** in Twig for displaying **tables**. This should be used instead of the functions in `templates/includes/attributes.php`, and enable the same functionality without being specific to attributes. It can be implemented by creating a twig template that can be included where a table needs to be displayed, plus twig macros that handler particularities for attributes. Recursiveness should probably be ignored after making sure it's not currently needed.
 
 - [ ] Write an **authproc filter** that generates and sends [f-ticks](https://tools.ietf.org/html/draft-johansson-fticks-00) for each successful SSO event.
+
+- [ ] Add a method to `SimpleSAML_XHTML_Template` to handle **sending of HTTP headers**, particularly those related to **security**.
+<details>
+  <summary>More info</summary>
+  This is currently done in `templates/includes/header.php`, which is wrong not only because templates should only print HTML and not deal with headers or security mechanisms, but also because using your own theme could mean skipping those security mechanisms.<br/><br/>
+  The proper way to implement this is to add a method to `SimpleSAML_XHTML_Template` to set headers and security mechanisms that should be enforced. Then, this method should be called from `show()` in the same class, before loading the template itself. Finally, the new method should run a specific hook that would allow modules to execute code **before sending out the HTTP headers**.
+</details>
 
 - [ ] Write a tool that **extracts strings** from twig templates and PHP scripts, and dumps them to a `.po` file. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
 
