@@ -55,7 +55,7 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Add **classes implementing the new _error interface_**, corresponding to every error found in `dictionaries/errors.definition.json`.
 
-- [ ] Write an **authproc filter** in the _saml_ module to handle the **_eduPersonTargetedID_** attribute. We should always convert _eduPersonTargetedID_s to `SAML2\XML\saml\NameID` objects. The filter should also look at both the attributes **and** the SAML `Subject` element, with a configuration option to give priority to one or the other if both are present. It should also perform validation of the `NameID` (e.g. make sure the `SPNameQualifier` equals our `entityID`) and allow building it from illegal _eduPersonTargetedID_ string values for legacy purposes.
+- [ ] Write an **authproc filter** in the _saml_ module to handle the **_eduPersonTargetedID_** attribute. We should always convert _eduPersonTargetedID_s to `SAML2\XML\saml\NameID` objects. The filter should also look at both the attributes **and** the SAML `Subject` element, with a configuration option to give priority to one or the other if both are present. It should also perform validation of the `NameID` (e.g. make sure the `SPNameQualifier` equals our `entityID`) and allow building it from illegal *eduPersonTargetedID* string values for legacy purposes.
 
 # Advanced
 
