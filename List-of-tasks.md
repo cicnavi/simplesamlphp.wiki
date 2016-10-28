@@ -53,7 +53,7 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] **Clean up** the **translations** in the _**consentAdmin**_ module. See issue [#465](https://github.com/simplesamlphp/simplesamlphp/issues/465).
 
-- [ ] Add an **interface for errors**, requiring two methods: `getTitle()` and `getDescription()`. Implementing that interface allows us to have errors that we can inquiry for both title and description, in order to show them.
+- [ ] Add an **interface for errors**, requiring two methods: `getTitle()` and `getDescription()`. Implementing that interface allows us to have errors that we can inquiry for both title and description, in order to show them. We basically want to remove the necessity of the `SimpleSAML\Error\ErrorCodes`-class so that *all* errors are passed as error-objects and not as errorcodes in strings.
 
 - [ ] Add **classes implementing the new _error interface_**, corresponding to every error found in `dictionaries/errors.definition.json`.
 
