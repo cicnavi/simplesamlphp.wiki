@@ -67,6 +67,8 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Add **unit tests**. We need to cover as much code as possible with tests. Take a look at [the current coverage](https://coveralls.io/github/simplesamlphp/simplesamlphp) and add tests for the classes or lines that are not yet covered.
 
+- [ ] Make the `SimpleSAML\Logger` class [PSR-3](http://www.php-fig.org/psr/psr-3/) compliant.
+
 - [ ] Write a tool that **extracts strings** from twig templates and PHP scripts, and dumps them to a `.po` file. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
 
 - [ ] Add a tool to **upload/download strings/translations** to/from Transifex. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
