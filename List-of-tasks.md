@@ -32,6 +32,8 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 
 - [ ] Find all **translations of variables**. If the content of the variable is always a string, make sure to surround it with braces, making it explicit what dictionary to use to look for the tag. Note that sometimes we use `t()` passing an array with translations as a parameter. That is useful when we need to translate some string whose translations are not included in SimpleSAMLphp (e.g. the name of a SAML entity on its metadata). Those cases cannot be simplified.
 
+- [ ] Namespace translation tags, or document why that is not possible. See issue #505.
+
 - [ ] Find uses of `SimpleSAML_XHTML_Template::t()` passing **an array** as first parameter, instead of a tag. Remove them by getting the current language and doing the translation manually.
 <details>
     <summary>More info</summary>
