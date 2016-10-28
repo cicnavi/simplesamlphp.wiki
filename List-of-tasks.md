@@ -71,6 +71,8 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Write an **authproc filter** that verifies the scopes of **scoped attributes** (_eduPersonScoped*_) and the value of _schacHomeOrganization_ against the `shibmd:Scope` elements defined in metadata. In case of failure, the conflicting values should be removed, and an error logged.
 
+- [ ] Write an **authproc filter** that generates and sends [f-ticks](https://tools.ietf.org/html/draft-johansson-fticks-00) for each successful SSO event.
+
 - [ ] Write a tool that **extracts strings** from twig templates and PHP scripts, and dumps them to a `.po` file. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
 
 - [ ] Add a tool to **upload/download strings/translations** to/from [Transifex](https://www.transifex.com/). See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
