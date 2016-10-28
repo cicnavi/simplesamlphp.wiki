@@ -2,9 +2,9 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 
 # Easy
 
-- [ ] Switch all PHP files to use spaces instead of tabs ([PSR-2](http://www.php-fig.org/psr/psr-2/) compliance, issue [#458](https://github.com/simplesamlphp/simplesamlphp/issues/458)).
+- [ ] Switch all PHP files to use **spaces instead of tabs** ([PSR-2](http://www.php-fig.org/psr/psr-2/) compliance, issue [#458](https://github.com/simplesamlphp/simplesamlphp/issues/458)).
 
-- [ ] Switch all PHP classes to use namespaces.
+- [ ] Switch all PHP classes to *use namespaces*.
 <details>
       <summary>More info</summary>
       <p>Currently, class names are using the old PSR-0 convention, separating folder and class names with underscores. So for example, for a class defined in `lib/SimpleSAML/Session.php`, the class name is `SimpleSAML_Session`, with `lib/` being the root directory for class names. Similarly, the class `SimpleSAML_Auth_Source` is located in `lib/SimpleSAML/Auth/Source.php`.</p>
@@ -24,15 +24,15 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
       <p>Some classes, like `SimpleSAML\Logger` or `SimpleSAML\Module` have already been migrated to use namespaces. Use them as a reference. If you want to take the chance to rename a class whose original name does not make much sense or is misleading, you can also do that. In that case, remember to add a mapping to the autoloader function in `lib/_autoload_modules.php`. You will need to add a line to the definition of the `$renamed` array, stating the original name and the new name *following the old naming convention*. So if we want to move the class in `lib/SimpleSAML/Foo/Bar.php` to `lib/SimpleSAML/Bar/Foo.php`, then we need a line like: `   'SimpleSAML_Foo_Bar' => 'SimpleSAML_Bar_Foo',`. This is because the autoloader will first rename the class, then look for it and create the appropriate aliases.</p>
     </details>
 
-- [ ] Reformat all PHP files to be [PSR-2](http://www.php-fig.org/psr/psr-2/) compliant (apart from whitespace), paying special attention to our [contribution guidelines](https://github.com/simplesamlphp/simplesamlphp/blob/master/CONTRIBUTE.md#contributing-code).
+- [ ] **Reformat** all PHP files to be [PSR-2](http://www.php-fig.org/psr/psr-2/) compliant (apart from whitespace), paying special attention to our [contribution guidelines](https://github.com/simplesamlphp/simplesamlphp/blob/master/CONTRIBUTE.md#contributing-code).
 
-- [ ] Get rid of all concatenated translation strings, like `$this->t('{something:'.$variable.'}');`. Those are difficult to migrate because we don't know the possible values or we can't parse it easily in an automated way. Try to simplify them to a single string whenever is possible.
+- [ ] Get rid of all **concatenated translation strings**, like `$this->t('{something:'.$variable.'}');`. Those are difficult to migrate because we don't know the possible values or we can't parse it easily in an automated way. Try to simplify them to a single string whenever is possible.
 
-- [ ] Scrutinize existing modules for problems in their web pages / templates or translation strings, and report the issues found. Mostly, the main issue is templates implementing logic, even entire functions, that are later used. Twig templates cannot implement more than very basic logic, so that should be moved to the PHP scripts using the templates.
+- [ ] Scrutinize existing **modules** for **problems** in their web pages / **templates** or **translation strings**, and report the issues found. Mostly, the main issue is templates implementing logic, even entire functions, that are later used. Twig templates cannot implement more than very basic logic, so that should be moved to the PHP scripts using the templates.
 
-- [ ] Find all translations of variables. If the content of the variable is always a string, make sure to surround it with braces, making it explicit what dictionary to use to look for the tag. Note that sometimes we use `t()` passing an array with translations as a parameter. That is useful when we need to translate some string whose translations are not included in SimpleSAMLphp (e.g. the name of a SAML entity on its metadata). Those cases cannot be simplified.
+- [ ] Find all **translations of variables**. If the content of the variable is always a string, make sure to surround it with braces, making it explicit what dictionary to use to look for the tag. Note that sometimes we use `t()` passing an array with translations as a parameter. That is useful when we need to translate some string whose translations are not included in SimpleSAMLphp (e.g. the name of a SAML entity on its metadata). Those cases cannot be simplified.
 
-- [ ] Find uses of `SimpleSAML_XHTML_Template::t()` passing an array as first parameter, instead of a tag. Remove them by getting the current language and doing the translation manually.
+- [ ] Find uses of `SimpleSAML_XHTML_Template::t()` passing **an array** as first parameter, instead of a tag. Remove them by getting the current language and doing the translation manually.
 <details>
     <summary>More info</summary>
     This is useful when we want to translate strings whose translations are coming from outside SimpleSAMLphp (i.e. metadata). In those cases, though, it doesn't make much sense to use the translation infrastructure, as the translation is as simple as picking one of the elements of the array corresponding to the current language. The current code is complicated and makes us support legacy behavior that's difficult to change for a better internationalization system.<br/><br/>
@@ -54,6 +54,8 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 - [ ] Add an interface for errors, requiring two methods: `getTitle()` and `getDescription()`. Implementing that interface allows us to have errors that we can inquiry for both title and description, in order to show them.
 
 - [ ] Add classes implementing the new _error interface_, corresponding to every error found in `dictionaries/errors.definition.json`.
+
+- [ ] Write an authproc filter in the _saml_ module to handle the _eduPersonTargetedID_ attribute. We need a serializable class to model this attribute, with methods allowing you to easily extract its information.
 
 # Advanced
 
