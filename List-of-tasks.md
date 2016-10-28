@@ -41,33 +41,33 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 # Intermediate
 
-- [ ] Add support for the _REFEDS Research & Scholarship_ and _eduGAIN Code of Conduct_ entity categories to the _[entitycategories](https://github.com/simplesamlphp/simplesamlphp-module-entitycategories/)_ module.
+- [ ] Add support for the _REFEDS Research & Scholarship_ and _eduGAIN Code of Conduct_ **entity categories** to the _[entitycategories](https://github.com/simplesamlphp/simplesamlphp-module-entitycategories/)_ module.
 
-- [ ] Remove logic from templates. Only very basic logic should be done in templates, like `if` clauses or loops. See issues [#454](https://github.com/simplesamlphp/simplesamlphp/issues/454) and [#485](https://github.com/simplesamlphp/simplesamlphp/issues/485) for more information about this.
+- [ ] **Remove logic from templates**. Only very basic logic should be done in templates, like `if` clauses or loops. See issues [#454](https://github.com/simplesamlphp/simplesamlphp/issues/454) and [#485](https://github.com/simplesamlphp/simplesamlphp/issues/485) for more information about this.
 
-- [ ] Migrate existing templates to twig to help discover what's missing from the base templates. Add issues accordingly.
+- [ ] **Migrate existing templates to twig** to help discover what's missing from the base templates. Add issues accordingly.
 
-- [ ] Document how to migrate templates to twig in the wiki, including a list of solutions for common problems.
+- [ ] **Document how to migrate templates** to twig in the wiki, including a list of solutions for common problems.
 
-- [ ] Clean up the translations in the _consentAdmin_ module. See issue [#465](https://github.com/simplesamlphp/simplesamlphp/issues/465).
+- [ ] **Clean up** the **translations** in the _**consentAdmin**_ module. See issue [#465](https://github.com/simplesamlphp/simplesamlphp/issues/465).
 
-- [ ] Add an interface for errors, requiring two methods: `getTitle()` and `getDescription()`. Implementing that interface allows us to have errors that we can inquiry for both title and description, in order to show them.
+- [ ] Add an **interface for errors**, requiring two methods: `getTitle()` and `getDescription()`. Implementing that interface allows us to have errors that we can inquiry for both title and description, in order to show them.
 
-- [ ] Add classes implementing the new _error interface_, corresponding to every error found in `dictionaries/errors.definition.json`.
+- [ ] Add **classes implementing the new _error interface_**, corresponding to every error found in `dictionaries/errors.definition.json`.
 
-- [ ] Write an authproc filter in the _saml_ module to handle the _eduPersonTargetedID_ attribute. We need a serializable class to model this attribute, with methods allowing you to easily extract its information.
+- [ ] Write an **authproc filter** in the _saml_ module to handle the **_eduPersonTargetedID_** attribute. We need a serializable class to model this attribute, with methods allowing you to easily extract its information.
 
 # Advanced
 
-- [ ] Create a language installer so that people can add translations of SimpleSAMLphp by installing a module. A [language installer](https://github.com/simplesamlphp/composer-language-installer) is already work in progress but needs to be finished. SimpleSAMLphp needs to be able to look for translations in modules, and incorporate them dynamically into the list of available translations.
+- [ ] Create a **language installer** so that people can add translations of SimpleSAMLphp by installing a module. A [language installer](https://github.com/simplesamlphp/composer-language-installer) is already work in progress but needs to be finished. SimpleSAMLphp needs to be able to look for translations in modules, and incorporate them dynamically into the list of available translations.
 
-- [ ] Add a configuration option that allows skipping the `<samlp:Scoping>` element in SAML authentication responses. See issue [#498](https://github.com/simplesamlphp/simplesamlphp/issues/498).
+- [ ] Add a configuration option that allows **skipping** the `<samlp:Scoping>` element in SAML authentication responses. See issue [#498](https://github.com/simplesamlphp/simplesamlphp/issues/498).
 
-- [ ] Make it possible for _admin_ authentication sources to run the authentication processing filters defined in `authsources.php`. That way, not only we can use other authentication sources to provide admin login, but also apply filters during the process, like authorization rules. See [this discussion](https://groups.google.com/forum/#!topic/simplesamlphp/9GCBaD2ULjI).
+- [ ] Make it possible for **_admin_** authentication sources to **run the authentication processing filters** defined in `authsources.php`. That way, not only we can use other authentication sources to provide admin login, but also apply filters during the process, like authorization rules. See [this discussion](https://groups.google.com/forum/#!topic/simplesamlphp/9GCBaD2ULjI).
 
-- [ ] Write a tool that extracts strings from twig templates and PHP scripts, and dumps them to a `.po` file. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
+- [ ] Write a tool that **extracts strings** from twig templates and PHP scripts, and dumps them to a `.po` file. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
 
-- [ ] Add a tool to upload/download strings/translations to/from Transifex. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
+- [ ] Add a tool to **upload/download strings/translations** to/from Transifex. See issue [#493](https://github.com/simplesamlphp/simplesamlphp/issues/493).
 
 - [ ] Get rid of `SimpleSAML\Locale\Translate->getPreferredTranslation()`. See issue [#460](https://github.com/simplesamlphp/simplesamlphp/issues/460).
 
