@@ -81,6 +81,8 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Write a **generic template** in Twig for displaying **tables**. This should be used instead of the functions in `templates/includes/attributes.php`, and enable the same functionality without being specific to attributes. It can be implemented by creating a twig template that can be included where a table needs to be displayed, plus twig macros that handler particularities for attributes. Recursiveness should probably be ignored after making sure it's not currently needed.
 
+- [ ] Write a **generic template** in Twig for displaying **NameIDs**. This should be used to display the contents of a `NameID`, typically received/sent in the `Subject` of a SAML assertion, or as the value for the _eduPersonTargetedID_ attribute. The template should be able to display all the information contained in the `NameID` (see [SAML 2.0 Core, section 2.2.2](https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf), or alternatively, allow the user to display the raw XML.
+
 - [ ] Write an **authproc filter** that generates and sends [f-ticks](https://tools.ietf.org/html/draft-johansson-fticks-00) for each successful SSO event.
 
 - [ ] Add a method to `SimpleSAML_XHTML_Template` to handle **sending of HTTP headers**, particularly those related to **security**.
