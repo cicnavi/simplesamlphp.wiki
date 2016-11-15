@@ -77,7 +77,7 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Make the `SimpleSAML\Logger` class **[PSR-3](http://www.php-fig.org/psr/psr-3/) compliant**. That way we can change our logger class with other classes if needed. This is especially useful for the [SAML2 library](https://github.com/simplesamlphp/saml2), as it would make it easier to do logging without requiring SimpleSAMLphp to be used. See issue [#371](https://github.com/simplesamlphp/simplesamlphp/issues/371) for a detailed description of the task.
 
-- [ ] Write an **authproc filter** that verifies the scopes of **scoped attributes** (_eduPersonScoped*_) and the value of _schacHomeOrganization_ against the `shibmd:Scope` elements defined in metadata. In case of failure, the conflicting values should be removed, and an error logged.
+- [ ] Write an **authproc filter** that verifies the value of _schacHomeOrganization_ against the `shibmd:Scope` elements defined in metadata. In case of failure, the conflicting values should be removed, and an error logged.
 
 - [ ] Write a **generic template** in Twig for displaying **tables**. This should be used instead of the functions in `templates/includes/attributes.php`, and enable the same functionality without being specific to attributes. It can be implemented by creating a twig template that can be included where a table needs to be displayed, plus twig macros that handler particularities for attributes. Recursiveness should probably be ignored after making sure it's not currently needed.
 
