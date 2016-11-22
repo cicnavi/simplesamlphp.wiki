@@ -41,6 +41,8 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 We need to find all occurrences of this, and stop calling `t()` for those translations, performing it directly. For example, if we have an array variable with the translations for the name of a SAML entity, named `$spname`, we can get the current language from the template by calling `$template->getLanguage()` and use that to index the array: `$translated_name = $spname[$template->getLanguage()];`. Then we can just pass the translated string to the template to use it: `$template->data['SPName'] = $translated_name;`.
 </details>
 
+- [ ] Write an **authproc filter** that **sanitizes** the attributes of a user, trimming white space removing empty values and attributes, etc.
+
 ***
 
 # Intermediate
