@@ -43,6 +43,8 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Write an **authproc filter** that **sanitizes** the attributes of a user, trimming white space removing empty values and attributes, etc.
 
+- [ ] Make it explicit in the **documentation** that the **`userid.attribute`** configuration option is used **before** running any authentication processing filters, and therefore the attribute specified **must be available right after authentication**.
+
 ***
 
 # Intermediate
