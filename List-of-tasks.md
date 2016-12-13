@@ -65,6 +65,10 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Write an **authproc filter** in the _saml_ module to handle the **_eduPersonTargetedID_** attribute. We should always convert _eduPersonTargetedID_s to `SAML2\XML\saml\NameID` objects. The filter should also look at both the attributes **and** the SAML `Subject` element, with a configuration option to give priority to one or the other if both are present. It should also perform validation of the `NameID` (e.g. make sure the `SPNameQualifier` equals our `entityID`) and allow building it from illegal *eduPersonTargetedID* string values for legacy purposes.
 
+- [ ] **Refactor** and clean the **consent** module. Currently, the module is a mess and needs to be rewritten in part to make it easier to manage.
+
+- [ ] Allow the use of **custom metadata storage backends**. Apart from the ones we have today, it should be possible to specify a class name in the configuration and use that, provided that the class extends `SimpleSAML_Metadata_MetaDataStorageSource`. It should be as simple as resolving a class name [here](https://github.com/simplesamlphp/simplesamlphp/blob/a890b60438d4c8bcdcfd770361aedbbe64ad4c74/lib/SimpleSAML/Metadata/MetaDataStorageSource.php#L82) and checking the type of the resulting class.
+
 ***
 
 # Advanced
