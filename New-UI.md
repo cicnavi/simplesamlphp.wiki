@@ -18,7 +18,9 @@ New dependencies will also have to be installed via package manager.
 
 Purecss is the css framework in use. Follow [documentation](https://purecss.io/) for forms, tables, grids and so on.  
 
-Adaptations and extensions of the framework are made in the new default.css (path: `assets/css/src/default.css`) to create the final look and feel. 
+Adaptations and extensions of the framework are made in the new default.css (path: `assets/css/src/default.css`) to create the final look and feel.
+Focus for the layout is to be responsive for large, medium and small screens. 
+ 
 Examples of customised reusable classes are: 
 * `code-box`, `code-box-title`, `code-box-content`, as found in the metadata-converter twig template.
 * `message-box`, is a grey message area, which combined with `error` or `success` can be used in different contexts.
@@ -26,3 +28,5 @@ Examples of customised reusable classes are:
 
 If necessary new classes should also be adapted for rtl-languages in rtl-default.css (path: `assets/css/src/rtl-default.css`). 
 
+# Branch Xnew-ui
+At the moment contains most of the modules twigified, but not all respond to the new-ui. 
