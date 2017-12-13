@@ -9,13 +9,13 @@
 **contentwrapper**: Some templates may use the contentwrapper instead of the content. This may be useful in case a module shares part of its content with all its templates. Using this block gives the possibility to have extra content around the content block. 
 An example are the templates in the core module: they are an extension of a base.twig template which in turn extends the main base.twig. 
 When a different base.twig is available it is possible to load templates in twig with two syntaxes:
-- "@module/path/to/template.twig"
-- "module:path/to/template.php" or "module:path/to/template.tpl.php"
+- `@module/path/to/template.twig`
+- `module:path/to/template.php` or `module:path/to/template.tpl.php`
 
 **footer**: The standard footer is created to stick at the bottom of the page for short-content pages, but it will be pushed at the end of a long-content page. It contains logo and copyrights. 
 
-**postload**: can be used to include additional scripts. [Note: for best practice avoid writing direct script in the templates, also as a postload, add an external source instead.] 
-In the future the idea is to remove preload and postload blocks. All scripts will be bundled together and minified for production. 
+**postload**: can be used to include additional scripts. 
+> Note: avoid writing direct script in the templates, also as a postload. In the future the idea is to remove preload and postload blocks. All scripts will be bundled together and minified for production. 
 
 ## Context variables
 
