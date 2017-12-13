@@ -14,6 +14,11 @@ It is mandatory to use a package manager (npm, yarn, bower…) in order to have 
 
 New dependencies will also have to be installed via package manager. 
 
+# Structure/path for external sources
+The “resources” folder will be replaced by “assets”. In assets further distinctions are made for css, js, and rsc. Each of which may contain symbolic links to the libraries in use (lib) or the external customized files/scripts in the folder “src”.
+Images are handled mostly with font-awesome, but additional resources can be stored in rsc. 
+
+
 # CSS framework
 
 Purecss is the css framework in use. Follow [documentation](https://purecss.io/) for forms, tables, grids and so on.  
