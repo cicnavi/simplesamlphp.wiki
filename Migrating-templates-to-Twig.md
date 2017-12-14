@@ -34,10 +34,35 @@ Be generous with comments, sprinkle them everywhere like so:
 
 # Migrating
 
-Push all twigified stuff to the branch `twigified`, not `master`. Keep the commits atomic and small, as some will be cherry-picked to go on `master` for 1.15. (This goes especially for parent templates and included templates.)
+Create a new template with the same name as the previous PHP template. 
+> Note: Do not delete the php template yet!
+ 
+If the page calls a template.php or template.tpl.php, and also a twig template is found with the same name, then the latter will be prioritised. 
 
-## After 1.15 is out
+All templates should have a pagetitle. This can be set at the beginning of the twig template 
+```
+{% set pagetitle = 'TITLE_ID'|trans %}
+```
+Or it can me passed from the php page: 
+```
+$t->data['pagetitle'] = $this->t('TITLE_ID');
+```
+The title like most of the strings should be translated. Read more about [translations with twig](https://github.com/simplesamlphp/simplesamlphp/wiki/Migrating-translation-in-Twig).
 
-The `twigified` branch is merged with master.
+The next line extends the base.twig. 
+```
+{% extends 'base.twig' %}
+```
 
-More TBD
+Base.twig is the parent template and is composed of different [block tags](https://github.com/simplesamlphp/simplesamlphp/wiki/Twig-conventions). 
+Once we know what parent template we need to extend, we open the tag of the block that needs to be filled with content. Usually the block content. 
+
+```
+{% block content %}
+  ...your code...
+{% endblock %}
+```
+Twig supports setting your own variables, control structures like if clauses and loops. Take a look at the [Twig documentation](https://twig.symfony.com/doc/2.x/templates.html) for template designers if you want to know more. 
+
+Twigified templates are being migrated into the Xnew-ui branch. The parent template base.twig responds to the new user interface, you can find out more about the [new UI](https://github.com/simplesamlphp/simplesamlphp/wiki/New-UI).  
+ 
