@@ -43,7 +43,7 @@ All templates should have a pagetitle. This can be set at the beginning of the t
 ```
 {% set pagetitle = 'TITLE_ID'|trans %}
 ```
-Or it can me passed from the php page: 
+Or it can be passed from the php page: 
 ```
 $t->data['pagetitle'] = $this->t('TITLE_ID');
 ```
@@ -64,5 +64,5 @@ Once we know what parent template we need to extend, we open the tag of the bloc
 ```
 Twig supports setting your own variables, control structures like if clauses and loops. Take a look at the [Twig documentation](https://twig.symfony.com/doc/2.x/templates.html) for template designers if you want to know more. 
 
-Twigified templates are being migrated into the Xnew-ui branch. The parent template base.twig responds to the new user interface, you can find out more about the [new UI](https://github.com/simplesamlphp/simplesamlphp/wiki/New-UI).  
+Twigified templates are being migrated into the Xnew-ui branch. The parent template base.twig responds to the new user interface. Read more about the [new UI](https://github.com/simplesamlphp/simplesamlphp/wiki/New-UI).  
  
