@@ -37,11 +37,11 @@ In the template a translation can be done in different ways.
 If there are several replacements, try to namespace the array instead of putting the values directly in context, in order to prevent naming conflicts:
 
 ```
-$this->data['login_stats'] = array('succeded': 43214213, 'failed': 32112};
+$this->data['login_stats'] = array('succeeded': 43214213, 'failed': 32112};
 ```
 
 Then in the template:
 
 ```
-{% trans %}There were {{ login_stats.succeded }} logins and {{ login_stats.failed }} failures.{% endtrans %}
+{% trans %}There were {{ login_stats.succeeded }} logins and {{ login_stats.failed }} failures.{% endtrans %}
 ```
