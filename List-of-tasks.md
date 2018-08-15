@@ -4,7 +4,7 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 
 - [ ] Switch all PHP files to use **spaces instead of tabs** ([PSR-2](http://www.php-fig.org/psr/psr-2/) compliance, issue [#458](https://github.com/simplesamlphp/simplesamlphp/issues/458)).
 
-- [ ] Switch all PHP classes to **use namespaces**.
+- [x] Switch all PHP classes to **use namespaces**.
 <details>
       <summary>More info</summary>
       <p>Currently, class names are using the old [PSR-0](http://www.php-fig.org/psr/psr-0/) convention, separating folder and class names with underscores. So for example, for a class defined in `lib/SimpleSAML/Session.php`, the class name is `SimpleSAML_Session`, with `lib/` being the root directory for class names. Similarly, the class `SimpleSAML_Auth_Source` is located in `lib/SimpleSAML/Auth/Source.php`.</p>
@@ -51,7 +51,7 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Add support for the _REFEDS Research & Scholarship_ and _eduGAIN Code of Conduct_ **entity categories** to the _[entitycategories](https://github.com/simplesamlphp/simplesamlphp-module-entitycategories/)_ module.
 
-- [ ] **Remove logic from templates**. Only very basic logic should be done in templates, like `if` clauses or loops. See issues [#454](https://github.com/simplesamlphp/simplesamlphp/issues/454) and [#485](https://github.com/simplesamlphp/simplesamlphp/issues/485) for more information about this.
+- [x] **Remove logic from templates**. Only very basic logic should be done in templates, like `if` clauses or loops. See issues [#454](https://github.com/simplesamlphp/simplesamlphp/issues/454) and [#485](https://github.com/simplesamlphp/simplesamlphp/issues/485) for more information about this.
 
 - [ ] **Migrate existing templates to twig** to help discover what's missing from the base templates. Add issues accordingly.
 
@@ -77,7 +77,7 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Create a **language installer** so that people can add translations of SimpleSAMLphp by installing a module. A [language installer](https://github.com/simplesamlphp/composer-language-installer) is already work in progress but needs to be finished. SimpleSAMLphp needs to be able to look for translations in modules, and incorporate them dynamically into the list of available translations.
 
-- [ ] Add a configuration option that allows **skipping** the `<samlp:Scoping>` element in SAML authentication responses. See issue [#498](https://github.com/simplesamlphp/simplesamlphp/issues/498).
+- [ ] Add a configuration option that allows **skipping** the `<samlp:Scoping>` element in SAML authentication requests. See issue [#498](https://github.com/simplesamlphp/simplesamlphp/issues/498).
 
 - [ ] Make it possible for **_admin_** authentication sources to **run the authentication processing filters** defined in `authsources.php`. That way, not only we can use other authentication sources to provide admin login, but also apply filters during the process, like authorization rules. See [this discussion](https://groups.google.com/forum/#!topic/simplesamlphp/9GCBaD2ULjI).
 
@@ -112,4 +112,4 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Get rid of `SimpleSAML\Locale\Translate->includeInlineTranslation()`. See issue [#463](https://github.com/simplesamlphp/simplesamlphp/issues/463).
 
-- [ ] Get rid of `SimpleSAML\Locale\Translate->getIncludeLanguageFile()`. See issue [#464](https://github.com/simplesamlphp/simplesamlphp/issues/464).
+- [ ] Get rid of `SimpleSAML\Locale\Translate->includeLanguageFile()`. See issue [#464](https://github.com/simplesamlphp/simplesamlphp/issues/464).
