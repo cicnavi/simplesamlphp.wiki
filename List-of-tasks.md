@@ -24,7 +24,7 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
       <p>Some classes, like `SimpleSAML\Logger` or `SimpleSAML\Module` have already been migrated to use namespaces. Use them as a reference. If you want to take the chance to rename a class whose original name does not make much sense or is misleading, you can also do that. In that case, remember to add a mapping to the autoloader function in `lib/_autoload_modules.php`. You will need to add a line to the definition of the `$renamed` array, stating the original name and the new name *following the old naming convention*. So if we want to move the class in `lib/SimpleSAML/Foo/Bar.php` to `lib/SimpleSAML/Bar/Foo.php`, then we need a line like: `   'SimpleSAML_Foo_Bar' => 'SimpleSAML_Bar_Foo',`. This is because the autoloader will first rename the class, then look for it and create the appropriate aliases.</p>
     </details>
 
-- [ ] **Reformat** all PHP files to be [PSR-2](http://www.php-fig.org/psr/psr-2/) compliant (apart from whitespace), paying special attention to our [contribution guidelines](https://github.com/simplesamlphp/simplesamlphp/blob/master/CONTRIBUTING.md#contributing-code).
+- [x] **Reformat** all PHP files to be [PSR-2](http://www.php-fig.org/psr/psr-2/) compliant (apart from whitespace), paying special attention to our [contribution guidelines](https://github.com/simplesamlphp/simplesamlphp/blob/master/CONTRIBUTING.md#contributing-code).
 
 - [ ] Get rid of all **concatenated translation strings**, like `$this->t('{something:'.$variable.'}');`. Those are difficult to migrate because we don't know the possible values or we can't parse it easily in an automated way. Try to simplify them to a single string whenever is possible.
 
