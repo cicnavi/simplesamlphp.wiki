@@ -2,7 +2,7 @@ This is a list of tasks that need to be done in SimpleSAMLphp, from simple thing
 
 # Easy
 
-- [ ] Switch all PHP files to use **spaces instead of tabs** ([PSR-2](http://www.php-fig.org/psr/psr-2/) compliance, issue [#458](https://github.com/simplesamlphp/simplesamlphp/issues/458)).
+- [x] Switch all PHP files to use **spaces instead of tabs** ([PSR-2](http://www.php-fig.org/psr/psr-2/) compliance, issue [#458](https://github.com/simplesamlphp/simplesamlphp/issues/458)).
 
 - [x] Switch all PHP classes to **use namespaces**.
 <details>
