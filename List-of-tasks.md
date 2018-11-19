@@ -77,7 +77,7 @@ We need to find all occurrences of this, and stop calling `t()` for those transl
 
 - [ ] Create a **language installer** so that people can add translations of SimpleSAMLphp by installing a module. A [language installer](https://github.com/simplesamlphp/composer-language-installer) is already work in progress but needs to be finished. SimpleSAMLphp needs to be able to look for translations in modules, and incorporate them dynamically into the list of available translations.
 
-- [ ] Add a configuration option that allows **skipping** the `<samlp:Scoping>` element in SAML authentication requests. See issue [#498](https://github.com/simplesamlphp/simplesamlphp/issues/498).
+- [x] Add a configuration option that allows **skipping** the `<samlp:Scoping>` element in SAML authentication requests. See issue [#498](https://github.com/simplesamlphp/simplesamlphp/issues/498).
 
 - [ ] Make it possible for **_admin_** authentication sources to **run the authentication processing filters** defined in `authsources.php`. That way, not only we can use other authentication sources to provide admin login, but also apply filters during the process, like authorization rules. See [this discussion](https://groups.google.com/forum/#!topic/simplesamlphp/9GCBaD2ULjI).
 
