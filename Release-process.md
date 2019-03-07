@@ -57,19 +57,6 @@ Now you have to commit the change and push it to the repository:
 % git push origin
 ```
 
-Update also the `composer.json` file to claim the correct version:
-
-```
-    "version": "vX.Y.Z",
-```
-
-and commit it:
-
-```
-% git commit -m "Update the version in composer"
-% git push origin
-```
-
 5. Update the release date in the _simplesamlphp-changelog.txt_ in the **master** branch and in the appropriate **branch** corresponding with this major version.
 
 6. Create a new tag with the version number, named `vX.Y.Z`. If you are releasing a _pre-release_, use `v.X.Y.0-rcN`. To create a new stable release from the latest stable version (the branch you just checked out), not the _master_.
