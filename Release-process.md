@@ -50,14 +50,14 @@ Please note this version number should be something like 0.0.x for major version
 
 Do the same for the RPM specfile in `extra/simplesamlphp.spec`.
 
-Now you have to commit the change and push it to the repository:
+Update the release date in _docs/simplesamlphp-changelog.md_ in the **master** branch and in the appropriate **branch** corresponding with this major version.
+
+5. Now you have to commit the change and push it to the repository:
 
 ```
 % git commit -m "Setting version number to X.Y"
 % git push origin
 ```
-
-5. Update the release date in the _simplesamlphp-changelog.txt_ in the **master** branch and in the appropriate **branch** corresponding with this major version.
 
 6. Create a new tag with the version number, named `vX.Y.Z`. If you are releasing a _pre-release_, use `v.X.Y.0-rcN`. To create a new stable release from the latest stable version (the branch you just checked out), not the _master_.
 
