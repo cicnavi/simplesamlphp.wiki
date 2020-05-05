@@ -36,14 +36,9 @@ If you are releasing a **minor version** (e.g.: X.Y.Z), then proceed to the next
 `% vim lib/SimpleSAML/Configuration.php`
 ```php
     /**
-     * Retrieve the current version of SimpleSAMLphp.
-     *
-     * @return string
+     * The release version of this package
      */
-    public function getVersion()
-    {
-        return 'X.Y.Z';
-    }
+    public const VERSION = 'X.Y.Z';
 ```
 
 Please note this version number should be something like 0.0.x for major versions. Since you will create a branch for new major versions, and immediately after the first minor version, then you can directly set the version you are going to release (e.g.: 1.2.3 or 1.2.0-rc1 for _release candidates_).
