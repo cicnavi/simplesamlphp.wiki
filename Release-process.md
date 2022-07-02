@@ -44,7 +44,6 @@ If you are releasing a **minor version** (e.g.: X.Y.Z), then proceed to the next
 Please note this version number should be something like 0.0.x for major versions. Since you will create a branch for new major versions, and immediately after the first minor version, then you can directly set the version you are going to release (e.g.: 1.2.3 or 1.2.0-rc1 for _release candidates_).
 
 Do the same for:
-* The `version` key in the `composer.json` file;
 * The RPM specfile in `extra/simplesamlphp.spec`.
 
 Update the release date in _docs/simplesamlphp-changelog.md_ in the **master** branch and in the appropriate **branch** corresponding with this major version.
