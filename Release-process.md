@@ -31,9 +31,9 @@ If you are releasing a **minor version** (e.g.: X.Y.Z), then proceed to the next
 
 `% git checkout simplesamlphp-X.Y`
 
-4. Write the version in the code. Edit the `lib/SimpleSAML/Configuration.php` file and set the new **version number**:
+4. Write the version in the code. Edit the `src/SimpleSAML/Configuration.php` file and set the new **version number**:
 
-`% vim lib/SimpleSAML/Configuration.php`
+`% vim src/SimpleSAML/Configuration.php`
 ```php
     /**
      * The release version of this package
@@ -73,11 +73,7 @@ If this is a _pre-release_, remember to use the `vX.Y.0-rcN` syntax for the vers
 
 `% bin/build-release.sh X.Y.Z`
 
-This will leave a _tar.gz_ package in `/tmp/`.
-
-9. Compute the _SHA256_ hash of the package:
-
-`% shasum -a 256 simplesamlphp-X.Y.Z.tar.gz`
+This will leave a _tar.gz_ package in `/tmp/` and prints a SHA256 hash to the screen.
 
 10. Upload the package to github. Go to the project page and proceed to [releases](https://github.com/simplesamlphp/simplesamlphp/releases). There you can edit releases associated with tags. Edit the tag you just created, give it a proper name and description as with the other releases there, **including the digest** (remember to follow the _SHA256 checksum: \`digest\`_ format), and attach the package. The website will be updated automatically.
 
